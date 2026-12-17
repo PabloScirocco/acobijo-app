@@ -1,0 +1,72 @@
+/* A temporary layer: every visual override is gated by the calendar class. */
+.christmas-greeting,.christmas-welcome{display:none}
+html.is-christmas body:not(.dark){
+ --bg:#f4f2e9;--gold:#af8540;--gold-ink:#77561d;--gold-soft:#efe0bc;
+ --blue-soft:#e2eceb;--sand:#eee3cf;--line:#d6ded7;
+ background:radial-gradient(ellipse at 95% 0%,#e0eae8 0%,transparent 45%),var(--bg);
+}
+html.is-christmas body.dark{
+ --bg:#142a30;--card:#1b343a;--blue-soft:#244146;--sand:#37433d;
+ --gold:#d8b576;--gold-ink:#f2d394;--gold-soft:#4b442f;--line:#40594f;
+ background:radial-gradient(ellipse at 95% 0%,#23413e 0%,transparent 45%),var(--bg);
+}
+html.is-christmas .topbar{border-bottom-color:var(--gold)}
+html.is-christmas .topbar:after{
+ content:'';position:absolute;bottom:-4px;left:0;right:0;height:7px;pointer-events:none;
+ background:radial-gradient(ellipse,#f7df9d 0 2px,#bc96594a 3px,transparent 5px) 18px 0/76px 7px repeat-x;
+}
+html.is-christmas .navbar{border-color:var(--gold)}
+html.is-christmas #view-home>.welcome-hero{
+ height:auto;min-height:190px;border:1px solid var(--gold);background:#173e43;
+}
+html.is-christmas #view-home .welcome-hero>.welcome-content{display:none}
+html.is-christmas #view-home .welcome-hero>.hero-photo{opacity:.42}
+html.is-christmas #view-home .welcome-hero:before{
+ content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(90deg,rgba(12,44,48,.94),rgba(17,52,54,.68) 65%,rgba(17,52,54,.38));
+}
+html.is-christmas #view-home .welcome-hero:after{
+ content:'';position:absolute;inset:10px 24px 8px auto;width:142px;
+ background:url('christmas-tree.svg') center/contain no-repeat;z-index:2;pointer-events:none;
+}
+html.is-christmas .christmas-greeting{
+ display:block;position:relative;z-index:3;max-width:calc(100% - 150px);padding:24px 30px;color:#fff9ec;
+}
+html.is-christmas .christmas-greeting .christmas-eyebrow{
+ margin:0 0 9px;color:#f1d59d;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+}
+html.is-christmas .christmas-greeting h2{margin:0;font:400 clamp(32px,4vw,43px)/1.12 Georgia,serif;color:#fff9ec}
+html.is-christmas .christmas-greeting .christmas-wish{font-size:13px;line-height:1.55;margin:10px 0 0;max-width:410px;color:#f4e9d4}
+html.is-christmas #welcomeScreen{
+ overflow:auto;background:radial-gradient(ellipse at 50% 40%,#fffdf7 15%,#f0e5cf 70%,#dce7df 100%);color:#23566a;
+}
+html.is-christmas #welcomeScreen:before,html.is-christmas #welcomeScreen:after{
+ content:'';position:absolute;top:0;width:min(34vw,340px);height:min(29vw,260px);
+ background:url('christmas-bough.svg') top left/contain no-repeat;pointer-events:none;
+}
+html.is-christmas #welcomeScreen:before{left:0}
+html.is-christmas #welcomeScreen:after{right:0;transform:scaleX(-1)}
+html.is-christmas .welcome-inner{position:relative;z-index:1}
+html.is-christmas .welcome-logo{margin-bottom:24px}
+html.is-christmas .christmas-welcome{display:block;color:#805d26;font:400 25px/1.3 Georgia,serif;margin:23px 0 0}
+html.is-christmas .welcome-enter{margin-top:24px;background:#eddab1;border-color:#ac8547;color:#234957;min-height:48px;min-width:132px}
+@media(max-width:700px){
+ html.is-christmas #view-home>.welcome-hero{min-height:180px}
+ html.is-christmas .christmas-greeting{padding:22px 18px;max-width:calc(100% - 74px)}
+ html.is-christmas .christmas-greeting .christmas-eyebrow{font-size:9px;letter-spacing:.1em}
+ html.is-christmas .christmas-greeting h2{font-size:32px}
+ html.is-christmas .christmas-greeting .christmas-wish{font-size:12px}
+ html.is-christmas #view-home .welcome-hero:after{right:9px;inset-block:21px;width:78px}
+ html.is-christmas #welcomeScreen:before,html.is-christmas #welcomeScreen:after{width:43vw;height:37vw}
+ html.is-christmas .welcome-logo{width:145px;height:145px}
+}
+@media(max-height:600px){
+ html.is-christmas #welcomeScreen{padding:20px}
+ html.is-christmas .welcome-logo{width:100px;height:100px;margin-bottom:12px}
+ html.is-christmas .welcome-message{font-size:30px}
+ html.is-christmas .christmas-welcome{margin-top:14px;font-size:22px}
+ html.is-christmas .welcome-enter{margin-top:14px}
+}
+@media(forced-colors:active){
+ html.is-christmas .topbar:after,html.is-christmas #welcomeScreen:before,html.is-christmas #welcomeScreen:after,html.is-christmas #view-home .welcome-hero:after{display:none}
+}
